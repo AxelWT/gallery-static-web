@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photo Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- 头部 -->
+  <header class="header">
+    <button class="theme-toggle" id="themeToggle" title="切换主题">
+      <span class="icon-sun">☀️</span>
+      <span class="icon-moon">🌙</span>
+    </button>
+    <h1 class="logo">Photo Gallery</h1>
+    <p class="subtitle">用镜头记录生活</p>
+  </header>
+
+  <!-- 筛选标签栏 -->
+  <nav class="filter-bar">
+    <div class="filter-tags" id="filterTags">
+      <button class="filter-tag active" data-category="all">全部</button>
+    </div>
+  </nav>
+
+  <!-- 照片网格 -->
+  <main class="gallery" id="gallery">
+    <div class="gallery-grid" id="galleryGrid">
+      <!-- 照片卡片将由 JS 动态生成 -->
+    </div>
+    <div class="empty-state" id="emptyState" style="display: none;">
+      <div class="empty-icon">📷</div>
+      <p>暂无照片</p>
+      <p class="empty-hint">请在 photos 文件夹中添加图片</p>
+    </div>
+  </main>
+
+  <!-- 灯箱 -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose">&times;</button>
+    <button class="lightbox-prev" id="lightboxPrev">&#10094;</button>
+    <button class="lightbox-next" id="lightboxNext">&#10095;</button>
+    <div class="lightbox-content">
+      <img src="" alt="" id="lightboxImage">
+    </div>
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <p>&copy; 2026 Photo Gallery. All rights reserved.</p>
+  </footer>
+
+  <script src="photos_data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
