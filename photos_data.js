@@ -1,61 +1,46 @@
-// 自动生成的照片数据
-// 运行 python gen_photos.py 更新
+// Auto-generated photo data
+// Run python gen_photos.py to update
 
 const photosData = [
   {
-    "src": "photos/B&W/_DSC4370-已增强-降噪.png",
-    "category": "B&W",
-    "name": "_DSC4370-已增强-降噪"
-  },
-  {
-    "src": "photos/B&W/_DSC4387-已增强-降噪-2.png",
-    "category": "B&W",
-    "name": "_DSC4387-已增强-降噪-2"
-  },
-  {
-    "src": "photos/B&W/_DSC4387.png",
-    "category": "B&W",
-    "name": "_DSC4387"
-  },
-  {
-    "src": "photos/B&W/_DSC4390.png",
-    "category": "B&W",
-    "name": "_DSC4390"
-  },
-  {
-    "src": "photos/B&W/_DSC4395-已增强-降噪.png",
-    "category": "B&W",
-    "name": "_DSC4395-已增强-降噪"
-  },
-  {
-    "src": "photos/B&W/_DSC4435.jpg",
-    "category": "B&W",
-    "name": "_DSC4435"
-  },
-  {
-    "src": "photos/B&W/_DSC4437.jpg",
-    "category": "B&W",
-    "name": "_DSC4437"
-  },
-  {
-    "src": "photos/beach/_DSC4749.jpg",
+    "src": "photos/beach/_DSC4728.jpg",
     "category": "beach",
-    "name": "_DSC4749"
+    "name": "_DSC4728"
   },
   {
-    "src": "photos/beach/_DSC5101.jpg",
+    "src": "photos/beach/_DSC4744.jpg",
     "category": "beach",
-    "name": "_DSC5101"
+    "name": "_DSC4744"
   },
   {
-    "src": "photos/street/_DSC5051.jpg",
-    "category": "street",
-    "name": "_DSC5051"
+    "src": "photos/beach/_DSC4928.jpg",
+    "category": "beach",
+    "name": "_DSC4928"
   },
   {
-    "src": "photos/DJI_0013.jpg",
-    "category": "全部",
-    "name": "DJI_0013"
+    "src": "photos/beach/_DSC5094.jpg",
+    "category": "beach",
+    "name": "_DSC5094"
+  },
+  {
+    "src": "photos/beach/_DSC5217.jpg",
+    "category": "beach",
+    "name": "_DSC5217"
+  },
+  {
+    "src": "photos/spring/_DSC5751.jpg",
+    "category": "spring",
+    "name": "_DSC5751"
+  },
+  {
+    "src": "photos/spring/_DSC5761.jpg",
+    "category": "spring",
+    "name": "_DSC5761"
+  },
+  {
+    "src": "photos/spring/_DSC5765.jpg",
+    "category": "spring",
+    "name": "_DSC5765"
   },
   {
     "src": "photos/marco-xu-cGViI7fgmGE.jpg",

@@ -1,5 +1,5 @@
 /* ================================
-   基础重置
+   Base Reset
    ================================ */
 *, *::before, *::after {
   margin: 0;
@@ -8,7 +8,7 @@
 }
 
 /* ================================
-   浅色主题 (默认)
+   Light Theme (Default)
    ================================ */
 :root {
   --bg-primary: #ffffff;
@@ -28,7 +28,7 @@
 }
 
 /* ================================
-   深色主题
+   Dark Theme
    ================================ */
 [data-theme="dark"] {
   --bg-primary: #0a0a0a;
@@ -56,9 +56,14 @@ body {
 }
 
 /* ================================
-   头部
+   Header
    ================================ */
 .header {
+  display: none;
+}
+
+body.authenticated .header {
+  display: block;
   position: relative;
   text-align: center;
   padding: 48px 24px 32px;
@@ -84,9 +89,197 @@ body {
 }
 
 /* ================================
-   筛选标签栏
+   Auth (Password Verification)
+   ================================ */
+.auth-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-primary);
+  z-index: 2000;
+}
+
+.auth-overlay.hidden {
+  display: none;
+}
+
+/* Login page header */
+.auth-overlay .header {
+  display: block;
+  position: relative;
+  text-align: center;
+  padding: 48px 24px 32px;
+  background: linear-gradient(180deg, var(--header-bg) 0%, var(--bg-primary) 100%);
+}
+
+.auth-overlay .theme-toggle {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  width: 48px;
+  height: 32px;
+  background: #e8e8e8;
+  border: none;
+  border-radius: 100px;
+}
+
+.lang-select {
+  position: absolute;
+  top: 20px;
+  right: 80px;
+  width: 86px;
+  padding: 6px 8px;
+  font-size: 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  cursor: pointer;
+  outline: none;
+  height: 32px;
+}
+
+.lang-select:focus {
+  border-color: var(--accent);
+}
+
+/* Login content area */
+.auth-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  min-height: calc(100vh - 200px);
+}
+
+.auth-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 40px 32px;
+  width: 100%;
+  max-width: 360px;
+  text-align: center;
+}
+
+.auth-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+.auth-hint {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  margin-bottom: 24px;
+}
+
+.auth-input {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 1rem;
+  text-align: center;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  outline: none;
+  transition: var(--transition);
+  margin-bottom: 12px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.auth-input:-webkit-autofill,
+.auth-input:-webkit-autofill:hover,
+.auth-input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px var(--bg-card) inset !important;
+  -webkit-text-fill-color: var(--text-primary) !important;
+  caret-color: var(--text-primary) !important;
+}
+
+.auth-input:focus {
+  border-color: var(--accent);
+}
+
+/* Password input wrapper */
+.password-wrapper {
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.password-wrapper .auth-input {
+  margin-bottom: 0;
+  padding-right: 44px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+
+.password-toggle:hover {
+  opacity: 1;
+}
+
+.password-toggle .eye-closed {
+  display: none;
+}
+
+.password-wrapper.show-password .eye-open {
+  display: none;
+}
+
+.password-wrapper.show-password .eye-closed {
+  display: inline;
+}
+
+.auth-btn {
+  width: 100%;
+  padding: 14px;
+  margin-top: 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.auth-btn:hover {
+  opacity: 0.9;
+}
+
+.auth-error {
+  color: #e63946;
+  font-size: 0.875rem;
+  margin-top: 12px;
+  display: none;
+}
+
+.auth-error.show {
+  display: block;
+}
+
+/* ================================
+   Filter Tags Bar
    ================================ */
 .filter-bar {
+  display: none;
+}
+
+body.authenticated .filter-bar {
+  display: block;
   position: sticky;
   top: 0;
   z-index: 100;
@@ -139,9 +332,14 @@ body {
 }
 
 /* ================================
-   画廊网格
+   Gallery Grid
    ================================ */
 .gallery {
+  display: none;
+}
+
+body.authenticated .gallery {
+  display: block;
   padding: 24px;
   max-width: 1400px;
   margin: 0 auto;
@@ -168,7 +366,7 @@ body {
 }
 
 /* ================================
-   照片卡片
+   Photo Cards
    ================================ */
 .photo-card {
   position: relative;
@@ -250,7 +448,7 @@ body {
 }
 
 /* ================================
-   空状态
+   Empty State
    ================================ */
 .empty-state {
   text-align: center;
@@ -271,7 +469,7 @@ body {
 }
 
 /* ================================
-   灯箱
+   Lightbox
    ================================ */
 .lightbox {
   position: fixed;
@@ -384,9 +582,14 @@ body {
 }
 
 /* ================================
-   页脚
+   Footer
    ================================ */
 .footer {
+  display: none;
+}
+
+body.authenticated .footer {
+  display: block;
   text-align: center;
   padding: 32px 24px;
   color: var(--text-secondary);
@@ -396,7 +599,7 @@ body {
 }
 
 /* ================================
-   加载占位
+   Loading Placeholder
    ================================ */
 .photo-card.loading {
   background: linear-gradient(90deg, var(--bg-card) 25%, #1a1a1a 50%, var(--bg-card) 75%);
@@ -410,17 +613,135 @@ body {
 }
 
 /* ================================
-   隐藏类
+   Hidden Class
    ================================ */
 .hidden {
   display: none !important;
 }
 
 /* ================================
-   移动端适配
+   Selection Toolbar
+   ================================ */
+.selection-bar {
+  display: none;
+}
+
+body.authenticated .selection-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 24px;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+}
+
+.select-all {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.select-all input {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.selected-count {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.download-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+  margin-left: auto;
+}
+
+.download-btn:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.download-btn:disabled {
+  background: var(--border);
+  color: var(--text-secondary);
+  cursor: not-allowed;
+}
+
+/* Photo card checkbox */
+.photo-card {
+  position: relative;
+}
+
+.photo-card .select-checkbox {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 18px;
+  height: 18px;
+  background: transparent;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  border-radius: 4px;
+  cursor: pointer;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1 !important;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.photo-card.selected .select-checkbox {
+  background: transparent;
+  border-color: #e63946;
+}
+
+.photo-card.selected .select-checkbox::after {
+  content: '✓';
+  color: #e63946;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+[data-theme="dark"] .photo-card .select-checkbox {
+  background: rgba(0, 0, 0, 0.7);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Locked / Private category */
+.photo-card.locked {
+  filter: blur(8px) brightness(0.5);
+  pointer-events: none;
+}
+
+.photo-card.locked::before {
+  content: '🔒';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 2rem;
+  z-index: 50;
+}
+
+/* ================================
+   Mobile Adaptation
    ================================ */
 @media (max-width: 640px) {
-  /* 头部 */
+  /* Header */
   .header {
     padding: 32px 16px 24px;
   }
@@ -433,7 +754,7 @@ body {
     font-size: 0.85rem;
   }
 
-  /* 主题开关 - 移动端调整位置 */
+  /* Theme toggle - mobile */
   .theme-toggle {
     top: 16px;
     right: 16px;
@@ -449,7 +770,7 @@ body {
   }
 
   [data-theme="dark"] .theme-toggle::before {
-    left: 19px;
+    left: 27px;
   }
 
   .theme-toggle .icon-sun,
@@ -465,7 +786,25 @@ body {
     left: 5px;
   }
 
-  /* 筛选标签栏 */
+  /* Language selector - mobile */
+  .lang-select {
+    top: 16px;
+    right: 64px;
+    width: 60px;
+    height: 24px;
+    padding: 4px 6px;
+    font-size: 0.7rem;
+  }
+
+  .auth-overlay .theme-toggle {
+    right: 16px;
+  }
+
+  .auth-overlay .lang-select {
+    right: 64px;
+  }
+
+  /* Filter tags bar */
   .filter-bar {
     padding: 12px 16px;
   }
@@ -479,7 +818,7 @@ body {
     padding: 6px 14px;
   }
 
-  /* 画廊 */
+  /* Gallery */
   .gallery {
     padding: 16px;
   }
@@ -489,7 +828,7 @@ body {
     gap: 10px;
   }
 
-  /* 照片卡片 */
+  /* Photo card */
   .photo-card .category-tag {
     font-size: 0.65rem;
     padding: 3px 8px;
@@ -497,7 +836,7 @@ body {
     left: 8px;
   }
 
-  /* 灯箱 */
+  /* Lightbox */
   .lightbox-close {
     top: 12px;
     right: 12px;
@@ -526,7 +865,7 @@ body {
     font-size: 0.8rem;
   }
 
-  /* 页脚 */
+  /* Footer */
   .footer {
     padding: 24px 16px;
     margin-top: 32px;
@@ -535,19 +874,38 @@ body {
 }
 
 /* ================================
-   主题切换开关
+   Theme Toggle
    ================================ */
 .theme-toggle {
   position: absolute;
   top: 20px;
   right: 24px;
   width: 48px;
-  height: 28px;
+  height: 32px;
   background: #e8e8e8;
   border: none;
   border-radius: 100px;
   cursor: pointer;
   transition: var(--transition);
+}
+
+/* ================================
+   Language Selector
+   ================================ */
+.header .lang-select {
+  position: absolute;
+  top: 20px;
+  right: 80px;
+  width: 86px;
+  padding: 6px 8px;
+  font-size: 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  cursor: pointer;
+  outline: none;
+  height: 32px;
 }
 
 [data-theme="dark"] .theme-toggle {
@@ -557,7 +915,7 @@ body {
 .theme-toggle::before {
   content: '';
   position: absolute;
-  top: 3px;
+  top: 5px;
   left: 3px;
   width: 22px;
   height: 22px;
@@ -587,7 +945,7 @@ body {
 }
 
 .theme-toggle .icon-moon {
-  left: 7px;
+  left: 8px;
   opacity: 0;
 }
 

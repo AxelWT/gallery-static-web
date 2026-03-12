@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """
-照片数据生成脚本
+Photo Data Generator Script
 
-使用方法:
+Usage:
   python gen_photos.py
 
-功能:
-  - photos/ 下的子文件夹名称作为分类名
-  - photos/ 根目录下的照片属于"全部"分类
-  - 生成 photos_data.js 供前端使用
+Features:
+  - Subfolder names in photos/ become category names
+  - Photos in photos/ root belong to "all" category
+  - Generates photos_data.js for frontend
 """
 
 import os
@@ -19,16 +19,16 @@ PHOTOS_DIR = Path('photos')
 OUTPUT_FILE = Path('photos_data.js')
 
 def scan_photos():
-    """扫描照片目录并生成数据"""
+    """Scan photo directory and generate data"""
     photos = []
 
     if not PHOTOS_DIR.exists():
-        print(f"📁 创建目录: {PHOTOS_DIR}")
+        print(f"Creating directory: {PHOTOS_DIR}")
         PHOTOS_DIR.mkdir(exist_ok=True)
-        print("⚠️  请在 photos 文件夹中添加照片后再运行此脚本")
+        print("Please add photos to the photos folder before running this script")
         return []
 
-    # 扫描子文件夹作为分类
+    # Scan subfolders as categories
     subdirs = [d for d in PHOTOS_DIR.iterdir() if d.is_dir() and not d.name.startswith('.')]
 
     for subdir in sorted(subdirs):
@@ -42,7 +42,7 @@ def scan_photos():
                     'name': name
                 })
 
-    # 扫描根目录下的照片 (属于"全部"分类)
+    # Scan root directory photos (belong to "all" category)
     for file in sorted(PHOTOS_DIR.iterdir()):
         if file.is_file() and file.suffix.lower() in ['.jpg', '.jpeg', '.png', '.gif', '.webp', '.bmp']:
             name = file.stem
@@ -55,9 +55,9 @@ def scan_photos():
     return photos
 
 def generate_js(photos):
-    """生成 JavaScript 数据文件"""
-    js_content = f'''// 自动生成的照片数据
-// 运行 python gen_photos.py 更新
+    """Generate JavaScript data file"""
+    js_content = f'''// Auto-generated photo data
+// Run python gen_photos.py to update
 
 const photosData = {json.dumps(photos, ensure_ascii=False, indent=2)};
 '''
@@ -65,33 +65,33 @@ const photosData = {json.dumps(photos, ensure_ascii=False, indent=2)};
     return js_content
 
 def main():
-    print("🔍 扫描照片目录...")
+    print("Scanning photo directory...")
     photos = scan_photos()
 
     if photos:
-        print(f"✅ 找到 {len(photos)} 张照片")
+        print(f"Found {len(photos)} photos")
 
-        # 按分类统计
+        # Count by category
         categories = {}
         for p in photos:
             cat = p['category']
             categories[cat] = categories.get(cat, 0) + 1
 
-        print("\n📊 分类统计:")
+        print("\nCategory statistics:")
         for cat, count in sorted(categories.items()):
-            print(f"   {cat}: {count} 张")
+            print(f"   {cat}: {count} photos")
 
-        # 生成 JS 文件
+        # Generate JS file
         generate_js(photos)
-        print(f"\n✅ 已生成: {OUTPUT_FILE}")
+        print(f"\nGenerated: {OUTPUT_FILE}")
 
-        # 提示用户
-        print("\n💡 下一步:")
-        print("   1. 刷新浏览器页面查看效果")
-        print("   2. 添加新照片后重新运行 python gen_photos.py")
+        # Next steps
+        print("\nNext steps:")
+        print("   1. Refresh browser to see changes")
+        print("   2. Add new photos and run python gen_photos.py again")
     else:
-        print("\n📷 未找到照片")
-        print("请在 photos/ 目录或其子文件夹中添加照片")
+        print("\nNo photos found")
+        print("Please add photos to the photos/ directory or its subfolders")
 
 if __name__ == '__main__':
     main()

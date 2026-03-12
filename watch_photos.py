@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-照片文件夹监听器
+Photo Folder Watcher
 
-使用:
+Usage:
   python watch_photos.py
 
-功能:
-  监听 photos 文件夹的变化，自动运行 gen_photos.py
+Features:
+  Watches the photos folder for changes and auto-runs gen_photos.py
 """
 
 import time
@@ -22,30 +22,30 @@ SCRIPT_PATH = Path(__file__).parent / 'gen_photos.py'
 class PhotoHandler(FileSystemEventHandler):
     def __init__(self):
         self.last_run = 0
-        self.cooldown = 1  # 1秒内不重复运行
+        self.cooldown = 1  # Prevent duplicate runs within 1 second
 
     def on_any_event(self, event):
-        # 忽略隐藏文件和目录本身的变化
+        # Ignore hidden files and directories
         if event.is_directory:
             return
         if Path(event.src_path).name.startswith('.'):
             return
 
-        # 忽略非图片文件
+        # Ignore non-image files
         if Path(event.src_path).suffix.lower() not in ['.jpg', '.jpeg', '.png', '.gif', '.webp', '.bmp']:
             return
 
-        # 防止短时间内重复触发
+        # Prevent rapid repeated triggers
         now = time.time()
         if now - self.last_run < self.cooldown:
             return
         self.last_run = now
 
-        print(f"\n📁 检测到变化: {event.event_type} - {Path(event.src_path).name}")
+        print(f"\n[INFO] Detected change: {event.event_type} - {Path(event.src_path).name}")
         self.run_generator()
 
     def run_generator(self):
-        print("🔄 重新生成数据...")
+        print("[RUNNING] Regenerating data...")
         try:
             result = subprocess.run(
                 [sys.executable, str(SCRIPT_PATH)],
@@ -55,18 +55,18 @@ class PhotoHandler(FileSystemEventHandler):
             )
             if result.returncode == 0:
                 print(result.stdout)
-                print("✅ 数据已更新，请刷新页面")
+                print("[SUCCESS] Data updated, please refresh the page")
             else:
-                print(f"❌ 生成失败: {result.stderr}")
+                print(f"[ERROR] Generation failed: {result.stderr}")
         except Exception as e:
-            print(f"❌ 错误: {e}")
+            print(f"[ERROR] Exception: {e}")
 
 def main():
-    print("👀 开始监听 photos 文件夹...")
-    print("   按 Ctrl+C 停止监听\n")
+    print("[WATCHING] Starting to monitor photos folder...")
+    print("   Press Ctrl+C to stop watching\n")
 
     if not PHOTOS_DIR.exists():
-        print(f"📁 创建目录: {PHOTOS_DIR}")
+        print(f"[INFO] Creating directory: {PHOTOS_DIR}")
         PHOTOS_DIR.mkdir(exist_ok=True)
 
     event_handler = PhotoHandler()
@@ -78,16 +78,16 @@ def main():
         while True:
             time.sleep(1)
     except KeyboardInterrupt:
-        print("\n\n🛑 停止监听")
+        print("\n\n[STOPPED] Stopped watching")
         observer.stop()
     observer.join()
 
 if __name__ == '__main__':
-    # 检查 watchdog 是否安装
+    # Check if watchdog is installed
     try:
         from watchdog.observers import Observer
     except ImportError:
-        print("需要安装 watchdog 库:")
+        print("watchdog library not installed:")
         print("  pip install watchdog")
         sys.exit(1)
 
